@@ -15,7 +15,9 @@
 ---
 ### Pre-Migration Activities
 
-**1. Create new empty PDB**
+**1. Create new empty PDB**  
+
+<img width="552" height="310" alt="new pdb profile" src="https://github.com/user-attachments/assets/cf5f9e41-cc31-4cb8-9153-662f50dfb7b8" />
 
 **2. Connect to the server**
 
