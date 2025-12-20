@@ -132,3 +132,28 @@ SYS:T1004711>!srvctl status service -d $DBNAME -s ETNMS_DEV_01_S1
 **2. Share creds with user to check connectivity**
 
 **3. Decommission the old PDB**
+
+Connect to the old database cluster for decommissioning
+```sql
+T0002221> sqlplus / as sysdba
+
+SQL*Plus: Release 19.0.0.0.0 - Production on Tue Dec 16 08:45:51 2025
+Version 19.28.0.0.0
+ 
+Copyright (c) 1982, 2025, Oracle.  All rights reserved.
+ 
+ 
+Connected to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.28.0.0.0
+
+SYS:T0002221>alter pluggable database ETNMS_DEV_01_DOTCOM close immediate instances=all;
+
+SYS:T0002221>drop pluggable database ETNMS_DEV_01_DOTCOM including datafiles;
+```
+
+Also, remove service manually
+```sql
+SYS:T0002221>!srvctl stop service -d $DBNAME -s ETNMS_DEV_01_S1
+```
+
