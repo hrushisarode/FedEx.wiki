@@ -1,12 +1,11 @@
-# Non-Standard/Orphan/Non-Jarvis PDB Migrations
-
-**Method:** Non-Standard/Orphan/Non-Jarvis PDB Migration  
-**Created By:** Hrushikesh/Anuradha  
+## Non-Standard/Orphan/Non-Jarvis PDB Migration  
+**Created By:** Hrushikesh Sarode  
+**Reviewed By:** Anuradha Bondre  
 **Date:** 12/19/2025  
-**Version:** V1  
+**Version:** V1
 
 ---
-## Important Notes
+### Important Notes
 1. Check Active Sessions
 2. Check Service Status
 3. Create Directory
@@ -14,10 +13,11 @@
 5. Drop PDB
 6. Delete OUD service
 ---
-## Pre-Migration Activities
-#### 1. Create new empty PDB
+### Pre-Migration Activities
 
-#### 2. Connect to the server
+**1. Create new empty PDB**
+
+**2. Connect to the server**
 
 ```sql
 T0002221> sqlplus / as sysdba
@@ -43,7 +43,7 @@ SYS:T0002221>show pdbs
         27 ETNMS_DEV_01_DOTCOM            READ WRITE NO
 ```
 
-#### 3. Stop services associated with the PDB
+**3. Stop services associated with the PDB**
 
 ```sql
 SYS:T0002221>!srvctl status service -d $DBNAME -s ETNMS_DEV_01_S1
@@ -53,7 +53,7 @@ SYS:T0002221>!srvctl config service -d $DBNAME -s ETNMS_DEV_01_S1
 SYS:T0002221>!srvctl stop service -d $DBNAME -s ETNMS_DEV_01_S1
 ```
 
-#### 4. Perform Pre-checks
+**4. Perform Pre-checks**
 
 ```sql
 SYS:T0002221>set echo on;
@@ -65,8 +65,8 @@ SYS:T0002221>@/var/las-ute-scratch/Jarvis_PDB_Migration_do_not_delete/scripts/pr
 SYS:T0002221>spool off;
 ```
 ---
-## Migration
-#### 1. Take export for backup
+### Migration
+**1. Take export for backup**
 
 ```sql
 T0002221> vi expdp_ETNMS_DEV_01_DOTCOM_16DEC2025.par
@@ -78,7 +78,7 @@ T0002221> nohup expdp parfile=expdp_ETNMS_DEV_01_DOTCOM_16DEC2025.par &
 T0002221> tail -20f nohup.out
 ```
 
-#### 2. Connect to the server for new PDB
+**2. Connect to the server for new PDB**
 
 ```sql
 T1004711> sqlplus / as sysdba
@@ -104,7 +104,7 @@ SYS:T1004711>show pdbs
         21 ETNMS_DEV_01                   READ WRITE NO
 ```
 
-#### 3. Import dump-files to new cluster
+**3. Import dump-files to new cluster**
 
 ```sql
 T1004711> vi impdp_ETNMS_DEV_01_DOTCOM_16DEC2025.par
@@ -116,8 +116,8 @@ T1004711> nohup impdp parfile=expdp_ETNMS_DEV_01_DOTCOM_16DEC2025.par &
 T1004711> tail -20f nohup.out
 ```
 ---
-## Post-Migration Activities
-#### 1. Perform Post-checks
+### Post-Migration Activities
+**1. Perform Post-checks**
 
 ```sql
 SYS:T1004711>@/var/las-ute-scratch/Jarvis_PDB_Migration_do_not_delete/scripts/precheck.sql
@@ -129,4 +129,6 @@ SYS:T1004711>select owner, object_name, object_type from dba_objects where statu
 SYS:T1004711>!srvctl status service -d $DBNAME -s ETNMS_DEV_01_S1
 ```
 
-#### 2. Share creds with user to check connectivity
+**2. Share creds with user to check connectivity**
+
+**3. Decommission the old PDB**
