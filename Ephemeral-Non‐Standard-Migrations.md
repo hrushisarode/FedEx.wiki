@@ -17,7 +17,7 @@
 
 **1. Create new empty PDB**  
 
-<img width="552" height="310" alt="new pdb profile" src="https://github.com/user-attachments/assets/cf5f9e41-cc31-4cb8-9153-662f50dfb7b8" />
+<img width="552" height="310" alt="new pdb profile" src="https://github.com/user-attachments/assets/cf5f9e41-cc31-4cb8-9153-662f50dfb7b8" />  
 
 **2. Connect to the server**
 
@@ -133,6 +133,8 @@ SYS:T1004711>!srvctl status service -d $DBNAME -s ETNMS_DEV_01_S1
 
 **2. Share creds with user to check connectivity**
 
+<img width="666" height="372" alt="share creds" src="https://github.com/user-attachments/assets/d469dcc4-66c9-4a1c-a531-43613c0b1984" />
+
 **3. Decommission the old PDB**
 
 Connect to the old database cluster for decommissioning
@@ -154,7 +156,7 @@ SYS:T0002221>alter pluggable database ETNMS_DEV_01_DOTCOM close immediate instan
 SYS:T0002221>drop pluggable database ETNMS_DEV_01_DOTCOM including datafiles;
 ```
 
-Also, remove service manually
+Also, remove services for old PDB manually, if required.
 ```sql
 SYS:T0002221>!srvctl stop service -d $DBNAME -s ETNMS_DEV_01_S1
 ```
