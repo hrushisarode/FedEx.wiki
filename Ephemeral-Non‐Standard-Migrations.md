@@ -21,8 +21,8 @@
 **1. Create new empty PDB**  
 
 Provision a new empty PDB in the target cluster with required parameters in Jarvis.
-
-<img width="552" height="310" alt="new pdb profile" src="https://github.com/user-attachments/assets/cf5f9e41-cc31-4cb8-9153-662f50dfb7b8" />  
+ 
+<img width="552" height="310" alt="create new pdb" src="https://github.com/user-attachments/assets/ddf2dd29-db3f-4d9b-84ea-e71c74978cc1" />
 
 **2. Connect to the server**
 
