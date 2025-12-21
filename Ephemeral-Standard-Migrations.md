@@ -17,6 +17,8 @@
 
 **1. Create new empty PDB profile**
 
+<img width="662" height="371" alt="new pdb profile" src="https://github.com/user-attachments/assets/93854020-360b-4086-a9f1-63c2488d5732" />
+
 **2. Connect to the server**
 
 ```sql
@@ -78,11 +80,17 @@ T0002221> nohup expdp parfile=expdp_CSABG_SB_01_DOTCOM_17DEC2025.par &
 T0002221> tail -20f nohup.out
 ```
 
-**2. Take the Gold Copy in Jarvis**  
+**2. Take the Gold Copy in Jarvis**
 
-**3. Decommission the old PDB from Jarvis**  
+<img width="661" height="369" alt="take gold copy" src="https://github.com/user-attachments/assets/80fa2d2e-06c6-43c3-aff1-be9796c4302e" />
 
-**4. Create new PDB with Gold Copy on Jarvis**  
+**3. Decommission the old PDB from Jarvis**
+
+<img width="661" height="371" alt="delete pdb" src="https://github.com/user-attachments/assets/38a65762-cb76-481e-8365-7f08a1063803" />
+
+**4. Create new PDB with Gold Copy on Jarvis**
+
+<img width="660" height="371" alt="create new pdb with GC" src="https://github.com/user-attachments/assets/7d38a005-aad0-44d4-9bc6-1b1fcba80ff5" />
 
 ---
 ### Post-Migration Activities
@@ -101,7 +109,7 @@ Connected to:
 Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
 Version 19.28.0.0.0
  
-SYS:T1004711>alter session set container=ETNMS_DEV_01;
+SYS:T1004711>alter session set container=CSABG_SB_01_DOTCOM;
  
 Session altered.
  
@@ -109,7 +117,7 @@ SYS:T1004711>show pdbs
  
     CON_ID CON_NAME                       OPEN MODE  RESTRICTED
 ---------- ------------------------------ ---------- ----------
-        21 ETNMS_DEV_01                   READ WRITE NO
+        26 CSABG_SB_01_DOTCOM             READ WRITE NO
 ```
 
 **2. Perform Post-checks**
@@ -121,8 +129,9 @@ SYS:T1004711>@$ORACLE_HOME/rdbms/admin/utlrp.sql
  
 SYS:T1004711>select owner, object_name, object_type from dba_objects where status='INVALID';
  
-SYS:T1004711>!srvctl status service -d $DBNAME -s ETNMS_DEV_01_S1
+SYS:T1004711>!srvctl status service -d $DBNAME -s CSABG_SB_01_DOTCOM_S1
 ```
 
-**3. Share creds with user to check connectivity**  
+**3. Share creds with user to check connectivity**
 
+<img width="661" height="370" alt="share creds jarvis" src="https://github.com/user-attachments/assets/a2386f8e-668c-452e-b662-a78699e55af5" />
