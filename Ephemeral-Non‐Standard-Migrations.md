@@ -1,6 +1,6 @@
 ## Non-Standard/Orphan/Non-Jarvis PDB Migration  
 
-**Purpose:** This SOP outlines the standardized steps to migrate a Non-Standard / Non-Jarvis Pluggable Database (PDB) to a target environment while ensuring data integrity and service continuity.  
+**Purpose:** This SOP outlines the standardized steps to migrate a **Non-Standard / Non-Jarvis PDB** to a target environment while ensuring data integrity and service continuity.  
 **Created By:** Hrushikesh Sarode  
 **Reviewed By:** Anuradha Bondre  
 **Date:** 12/19/2025  
@@ -11,10 +11,10 @@
 1. Migration must be executed during an approved maintenance window with prior stakeholder notification.
 2. Ensure no active user or application sessions exist on the source PDB before starting the migration.
 3. A full and validated export backup of the source PDB is mandatory before any migration or cleanup activity.
-4. All application services, scheduler jobs, and external integrations must be stopped prior to export.
+4. All application services must be stopped prior to export.
 5. Verify sufficient disk space on both source and target systems for dump files, logs, and datafiles.
 6. Carefully review Data Pump export and import logs and address any errors or warnings immediately.
-7. The source PDB must not be dropped or decommissioned until successful validation and formal sign-off are obtained.
+7. The source PDB must be dropped or decommissioned only after successful validations are received.
 ---
 ### Pre-Migration Activities
 
@@ -189,4 +189,3 @@ The migration is considered successfully completed when:
 2. No invalid database objects remain after post-migration checks.
 3. Data Pump export and import completed successfully with logs reviewed.
 4. Application and user connectivity is verified on the target PDB.
-5. Source PDB should be decommissioned only after formal sign-off.
