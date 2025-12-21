@@ -1,6 +1,6 @@
 ## Standard/Jarvis PDB Migration
 
-**Purpose:** This SOP defines the standard procedure for migrating a Jarvis-managed PDB using Gold Copy, ensuring consistency, recoverability, and compliance with Jarvis standards.  
+**Purpose:** This SOP defines the standard procedure for migrating a **Jarvis-managed PDB** using Gold Copy, ensuring consistency, recoverability, and compliance with Jarvis standards.  
 **Created By:** Hrushikesh Sarode  
 **Reviewed By:** Anuradha Bondre  
 **Date:** 12/19/2025  
